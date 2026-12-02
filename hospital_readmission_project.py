@@ -824,19 +824,19 @@ plt.savefig(FIGURE_DIR / "model_performance_comparison.png", dpi=300)
 plt.close()
 
 
-# ============================================================
-# 9. OPTIONAL CLEANED DATA EXPORT
-# ============================================================
+# # ============================================================
+# # 9. OPTIONAL CLEANED DATA EXPORT
+# # ============================================================
 
-if EXPORT_CLEANED_CSV:
-    cleaned_output = OUTPUT_DIR / "hospital_operations_cleaned.csv"
-    df_clean.to_csv(cleaned_output, index=False)
-    print("\nCleaned dataset exported to:", cleaned_output.resolve())
-else:
-    print(
-        "\nCleaned CSV export skipped. Set EXPORT_CLEANED_CSV = True "
-        "near the top of the script if you need it."
-    )
+# if EXPORT_CLEANED_CSV:
+#     cleaned_output = OUTPUT_DIR / "hospital_operations_cleaned.csv"
+#     df_clean.to_csv(cleaned_output, index=False)
+#     print("\nCleaned dataset exported to:", cleaned_output.resolve())
+# else:
+#     print(
+#         "\nCleaned CSV export skipped. Set EXPORT_CLEANED_CSV = True "
+#         "near the top of the script if you need it."
+#     )
 
 
 # ============================================================

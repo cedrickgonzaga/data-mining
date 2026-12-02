@@ -1,0 +1,3 @@
+model,accuracy,precision_readmission,recall_readmission,f1_readmission
+Gaussian Naive Bayes,0.673,0.16607773851590105,0.34057971014492755,0.22327790973871733
+Decision Tree,0.854,0.25,0.028985507246376812,0.05194805194805195

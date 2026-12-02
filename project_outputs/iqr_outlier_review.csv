@@ -1,0 +1,8 @@
+feature,Q1,Q3,IQR,lower_bound,upper_bound,outlier_count,minimum,maximum
+Age,32.0,68.0,36.0,-22.0,122.0,0,0.0,120.0
+Length_of_Stay,0.0,7.0,7.0,-10.5,17.5,256,0.0,120.0
+Total_Beds_Available,122.0,208.0,86.0,-7.0,337.0,0,80.0,250.0
+Beds_Occupied,80.0,136.0,56.0,-4.0,220.0,0,44.0,218.0
+ICU_Beds_Available,16.0,32.0,16.0,-8.0,56.0,0,8.0,40.0
+ICU_Beds_Occupied,8.0,17.0,9.0,-5.5,30.5,0,3.0,27.0
+Oxygen_Units_Used,2.0,41.0,39.0,-56.5,99.5,741,0.0,999.0

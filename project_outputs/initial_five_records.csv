@@ -1,0 +1,6 @@
+Patient_ID,Visit_Date,Age,Gender,Disease,Severity,Admission_Type,Length_of_Stay,Bed_Required,ICU_Required,Oxygen_Required,Ventilator_Required,Total_Beds_Available,Beds_Occupied,ICU_Beds_Available,ICU_Beds_Occupied,Oxygen_Units_Used,Month,Season,Day_of_Week,Department,Readmission_Within_30_Days
+P00624,2023-03-21,63,Male,Food Poisoning,Mild,OPD,0.0,No,No,No,No,247,156,19,9,3.0,3,Spring,Tuesday,Gastroenterology,No
+P02862,2023-03-04,44,Male,Liver Disease,Severe,Emergency,9.0,No,No,No,No,145,92,28,13,4.0,3,Spring,Saturday,Gastroenterology,No
+P01271,2024-11-10,52,Female,Anemia,Moderate,Inpatient,2.0,Yes,No,No,No,105,62,20,9,1.0,11,Autumn,Sunday,General Medicine,Yes
+P02681,2023-02-27,63,Male,Thyroid Disorder,Moderate,OPD,0.0,No,No,No,No,203,136,21,13,1.0,2,Winter,Monday,General Medicine,No
+P04980,2023-07-09,72,Male,Heart Disease,Severe,Emergency,11.0,Yes,Yes,No,No,194,118,31,12,2.0,7,Monsoon,Sunday,ICU,No

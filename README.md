@@ -1,215 +1,85 @@
-# Hospital Re-admission Risk Classification Using Patient Records
+# Hospital Readmission Classification — Streamlit App
 
-A Python-based data mining project that classifies whether a patient will be readmitted within 30 days using hospital patient records.
+Academic data-mining demonstration for the project **Hospital Re-admission Risk Classification Using Patient Records**.
 
-## 1. Project Requirements
+> The supplied dataset is synthetic and the models are not clinically validated. This app must not be used for patient-care decisions.
 
-Before running the project, make sure you have installed:
+## 1. Requirements
 
-- [Git](https://git-scm.com/downloads)
-- [Python 3](https://www.python.org/downloads/)
-- [Visual Studio Code](https://code.visualstudio.com/) (recommended)
+- Python 3.10 or newer recommended
+- A CSV dataset with at least two columns and a labeled target column
+- Internet is not required after packages are installed
 
-During Python installation on Windows, make sure to check **Add Python to PATH**.
+## 2. Setup on Arch Linux / Linux
 
-## 2. Clone the Repository
-
-Open PowerShell, Command Prompt, or the VS Code terminal.
-
-Navigate to the directory where you want to store the project.
-
-```powershell
-cd Documents
-```
-
-Clone the repository:
-
-```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Navigate into the project folder:
-
-```powershell
-cd hospital-readmission-project
-```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual GitHub repository URL.
-
-## 3. Open the Project in VS Code
-
-Run:
-
-```powershell
-code .
-```
-
-Alternatively, open VS Code manually and select the cloned project folder.
-
-## 4. Create a Python Virtual Environment
-
-A virtual environment keeps the project's Python dependencies separate from other Python projects on your computer.
-
-In the VS Code terminal, run:
-
-```powershell
+```bash
+cd hospital_readmission_streamlit
 python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-This creates a `.venv` folder inside the project directory.
-
-## 5. Activate the Virtual Environment
-
-For Windows PowerShell:
+## 3. Setup on Windows PowerShell
 
 ```powershell
+cd hospital_readmission_streamlit
+py -m venv .venv
 .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-For Windows Command Prompt (CMD):
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-After activation, your terminal should display `(.venv)` before the command prompt.
-
-Example:
-
-```text
-(.venv) PS C:\Users\YourName\Documents\hospital-readmission-project>
-```
-
-**Note:** If PowerShell blocks script execution, run this command in the current terminal session:
+If PowerShell blocks environment activation, run this in that PowerShell window, then activate again:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-Then activate the environment again:
+## 4. Using the app
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+1. Upload `hospital_operations_dataset.csv` in the sidebar.
+2. Inspect rows, columns, data types, missing values, and duplicate rows.
+3. Select the target column. The app defaults to `Readmission_Within_30_Days` when that column exists.
+4. Review cleaning actions and exclude identifiers such as `Patient_ID`.
+5. Review feature types. Numerical features are inferred; correct them if necessary.
+6. Inspect IQR outlier flags. They are not automatically deleted.
+7. Explore the target distribution, feature distributions, and Pearson correlations.
+8. Train Gaussian Naive Bayes and/or Decision Tree.
+9. Compare accuracy, precision, recall, F1, confusion matrices, and class reports.
+10. Use the individual prediction form and export the cleaned dataset, metrics, and model files.
 
-## 6. Install Project Dependencies
+## 5. Important design decisions
 
-Make sure your virtual environment is activated.
+- Exact duplicate rows can be removed using the checkbox.
+- Text whitespace can be trimmed; capitalization is preserved so category values are not silently merged.
+- Missing target rows are removed because supervised classification requires a known answer.
+- Missing feature values are imputed inside scikit-learn pipelines. Imputers are fitted on the training split only to avoid data leakage.
+- Categorical features are imputed using the most frequent value and one-hot encoded.
+- Numerical features are imputed using the median. StandardScaler is enabled for Gaussian Naive Bayes and is not applied to Decision Trees.
+- IQR outliers are reported for investigation, not automatically deleted.
+- Patient IDs and other irrelevant/leakage columns should be excluded by the user.
+- Both models use the same train/test split for a fairer comparison.
+- The app reports macro and weighted metrics because class imbalance can make accuracy misleading.
 
-Run:
+## 6. Known limitations
 
-```powershell
-python -m pip install -r requirements.txt
-```
+- This is a general-purpose **CSV classification demonstration**, not a universal automatic data-cleaning product. A human must choose the correct target, review feature types, and decide which columns to exclude.
+- It does not infer the meaning or units of suspicious values. For example, an oxygen-use value of 999 must be checked against the dataset documentation.
+- Raw date/time fields should be transformed into meaningful features (such as month or day of week) or excluded before training. The app warns about date-like columns but does not invent date transformations.
+- Gaussian Naive Bayes and Decision Tree are classroom baseline models, not necessarily the best-performing algorithms.
+- The app does not perform external clinical validation, temporal validation, calibration, or fairness assessment.
+- The prediction form uses the same feature values and units as the uploaded training data. It is only a demonstration.
 
-This automatically installs the Python libraries required by the project.
+## 7. Suggested presentation sequence
 
-You do not need to install each library individually.
-
-## 7. Select the Python Interpreter in VS Code
-
-1. Press `Ctrl + Shift + P`.
-2. Search for `Python: Select Interpreter`.
-3. Select the interpreter located inside the project's `.venv` folder.
-4. Open a new terminal if necessary.
-
-This ensures VS Code uses the project's virtual environment.
-
-## 8. Run the Program
-
-Before running the program, make sure the dataset CSV file is located in the project root directory, alongside the Python script.
-
-Expected project structure:
-
-```text
-hospital-readmission-project/
-│
-├── .venv/
-├── project_outputs/
-├── hospital_operations_dataset.csv
-├── hospital_readmission_project.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-Run the program:
-
-```powershell
-python hospital_readmission_project.py
-```
-
-The program will load the dataset, perform preprocessing and exploratory data analysis, train the classification models, evaluate their performance, and save generated outputs.
-
-## 9. Generated Files
-
-After running the program, generated results are saved in the `project_outputs/` directory.
-
-These may include:
-
-- Data inspection results
-- Data preprocessing summaries
-- Exploratory data analysis graphs
-- Statistical analysis results
-- Model evaluation reports
-- Confusion matrices
-- Model comparison results
-- Saved machine learning models
-
-The exact generated files depend on the program execution.
-
-## 10. Troubleshooting
-
-### Python is not recognized
-
-If Windows displays:
-
-```text
-'python' is not recognized as an internal or external command
-```
-
-Reinstall Python and make sure **Add Python to PATH** is enabled.
-
-You can also try:
-
-```powershell
-py --version
-```
-
-If the `py` command works, use `py` instead of `python` when creating the virtual environment.
-
-### ModuleNotFoundError
-
-If you encounter an error such as:
-
-```text
-ModuleNotFoundError: No module named 'pandas'
-```
-
-Make sure your virtual environment is activated, then run:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### Dataset file not found
-
-If the program cannot locate the CSV file, check that:
-
-- The CSV file is present in the project root directory.
-- Its filename is exactly `hospital_operations_dataset.csv`.
-- You are running the Python script from the project root directory.
-
-## 11. Important Notes
-
-- Do not upload your `.venv` folder to GitHub.
-- Do not manually modify the original dataset unless instructed.
-- Keep `requirements.txt` updated when project dependencies change.
-- Each group member must create their own virtual environment.
-- The project uses a synthetic dataset for academic purposes. Its predictions should not be treated as actual clinical recommendations.
-
----
-
-**Project:** Hospital Re-admission Risk Classification Using Patient Records  
-**Programming Language:** Python  
-**Purpose:** Fundamentals of Data Mining 1 – Academic Final Project
+1. Dataset upload and description.
+2. Dataset inspection: dimensions, missing values, duplicates, data types.
+3. Cleaning decisions and their reasons.
+4. Outlier review: explain why flags are investigated rather than automatically deleted.
+5. EDA: target imbalance, numerical/categorical distributions, correlations.
+6. Classification: explain train/test split, encoding, imputation, scaling, and both algorithms.
+7. Evaluation: compare the models using class-wise metrics and confusion matrices; compare with majority-class baseline.
+8. Limitations: synthetic dataset, unknown target-label generation, and no clinical validity.

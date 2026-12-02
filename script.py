@@ -852,8 +852,8 @@ print("Output folder:", OUTPUT_DIR.resolve())
 print("Figures folder:", FIGURE_DIR.resolve())
 print("Models folder:", MODEL_DIR.resolve())
 
-print(
-    "\nReminder: interpret all findings in the context of a synthetic dataset. "
-    "Statistical association does not establish causation, and test-set scores "
-    "do not demonstrate clinical usefulness."
-)
+# print(
+#     "\nReminder: interpret all findings in the context of a synthetic dataset. "
+#     "Statistical association does not establish causation, and test-set scores "
+#     "do not demonstrate clinical usefulness."
+# # )

@@ -346,7 +346,8 @@ st.write(f"Rows after configured cleaning: **{len(df_clean):,}** | Features avai
 with st.expander("Cleaned data preview"):
     st.dataframe(df_clean.head(20), use_container_width=True)
     st.download_button("Download cleaned dataset CSV", data=df_clean.to_csv(index=False).encode("utf-8"),
-                       file_name="cleaned_dataset.csv", mime="text/csv")
+                       file_name="cleaned_dataset.csv", mime="text/csv",
+                       key="download_cleaned_dataset_preview")
 
 # Feature typing is configurable so users can correct pandas' automatic inference.
 if not feature_cols:
@@ -533,15 +534,18 @@ if "trained_models" in st.session_state and st.session_state.get("model_target")
     with export_col1:
         st.download_button("Download model metrics CSV",
                            data=st.session_state["model_results"].to_csv(index=False).encode("utf-8"),
-                           file_name="model_metrics.csv", mime="text/csv")
+                           file_name="model_metrics.csv", mime="text/csv",
+                           key="download_model_metrics")
     with export_col2:
         st.download_button("Download cleaned dataset CSV",
                            data=df_clean.to_csv(index=False).encode("utf-8"),
-                           file_name="cleaned_dataset.csv", mime="text/csv")
+                           file_name="cleaned_dataset.csv", mime="text/csv",
+                           key="download_cleaned_dataset_export")
     model_bytes = io.BytesIO()
     joblib.dump(st.session_state["trained_models"], model_bytes)
     st.download_button("Download trained models (joblib)", data=model_bytes.getvalue(),
-                       file_name="trained_classification_models.joblib", mime="application/octet-stream")
+                       file_name="trained_classification_models.joblib", mime="application/octet-stream",
+                       key="download_trained_models")
 else:
     st.caption("Train a model to enable model and evaluation exports. The cleaned dataset can be downloaded in the preprocessing section.")
 

@@ -54,8 +54,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ## 5. Important design decisions
 
 - Exact duplicate rows can be removed using the checkbox.
-- Text whitespace can be trimmed; capitalization is preserved so category values are not silently merged.
-- Missing target rows are removed because supervised classification requires a known answer.
+- Feature text whitespace can be trimmed; feature capitalization is preserved so category values are not silently merged.
+- Target labels are normalized separately: surrounding whitespace and capitalization are ignored, and `Yes`/`No` variants are mapped to two canonical classes. Rows with missing or unrecognized target labels are removed because supervised classification requires a known answer.
 - Missing feature values are imputed inside scikit-learn pipelines. Imputers are fitted on the training split only to avoid data leakage.
 - Categorical features are imputed using the most frequent value and one-hot encoded.
 - Numerical features are imputed using the median. StandardScaler is enabled for Gaussian Naive Bayes and is not applied to Decision Trees.

@@ -116,13 +116,33 @@ def clean_dataset(
         text_cols = df.select_dtypes(include=["object", "string"]).columns
         for col in text_cols:
             df[col] = df[col].astype("string").str.strip()
-        log.append(f"Trimmed leading/trailing whitespace in {len(text_cols)} text column(s); capitalization preserved.")
+        log.append(f"Trimmed leading/trailing whitespace in {len(text_cols)} text column(s); feature capitalization preserved.")
     if target not in df.columns:
         raise ValueError("Selected target column is not present.")
     missing_target = int(df[target].isna().sum())
     if missing_target:
         df = df.dropna(subset=[target]).copy()
         log.append(f"Removed {missing_target} row(s) with missing target labels; supervised learning needs known labels.")
+    # The target is a label, not a feature. Normalize capitalization and surrounding
+    # spaces so variants such as "Yes", "YES", " yes " and " No" do not become
+    # separate classes; map the recognized values onto the canonical Yes/No classes.
+    if (not pd.api.types.is_numeric_dtype(df[target])
+            and not pd.api.types.is_bool_dtype(df[target])
+            and not pd.api.types.is_datetime64_any_dtype(df[target])):
+        target_text = df[target].astype("string").str.strip().str.lower()
+        normalized_target = target_text.map({"yes": "Yes", "no": "No"})
+        recognized = int(normalized_target.notna().sum())
+        if recognized:
+            unrecognized = int(target_text.notna().sum()) - recognized
+            df[target] = normalized_target
+            if unrecognized:
+                df = df.dropna(subset=[target]).copy()
+                log.append(f"Removed {unrecognized} row(s) with unrecognized target label(s); only Yes and No are accepted.")
+            log.append("Normalized target labels to two classes (Yes/No), ignoring capitalization and surrounding spaces.")
+        else:
+            # Not a Yes/No target: keep trimmed text labels instead of erasing them.
+            df[target] = target_text
+            log.append("Target labels contained no Yes/No values; kept trimmed text labels unchanged.")
     for col in excluded_columns:
         if col in df.columns and col != target:
             df = df.drop(columns=col)

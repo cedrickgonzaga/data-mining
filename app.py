@@ -363,9 +363,15 @@ st.write("Categorical features (remaining columns):", ", ".join(cat_features) if
 # Convert numeric choices robustly; nonnumeric entries become missing and are imputed in pipeline.
 X = df_clean[feature_cols].copy()
 for col in num_features:
-    X[col] = pd.to_numeric(X[col], errors="coerce")
+    # Coerce to a plain NumPy float column so missing values are np.nan, never
+    # pandas' nullable NA (which scikit-learn cannot use in boolean checks).
+    X[col] = pd.to_numeric(X[col], errors="coerce").astype("float64")
 for col in cat_features:
-    X[col] = X[col].astype("string").fillna(pd.NA)
+    # Use plain object dtype with np.nan instead of pandas' nullable StringDtype.
+    # scikit-learn cannot evaluate pd.NA in a boolean context, which raises
+    # "boolean value of NA is ambiguous" during imputation/encoding.
+    X[col] = X[col].astype("string").astype(object)
+    X[col] = X[col].where(X[col].notna(), np.nan)
 y = df_clean[target].copy()
 
 # --------------------------- OUTLIER REVIEW ---------------------------
